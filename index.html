@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preachers Study Module</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0b07;color:#e8dcc8;font-family:Georgia,serif;padding:20px}
+h1{font-size:26px;color:#f0e6cc;font-style:italic;margin:6px 0 0}
+.lbl{font-size:11px;letter-spacing:4px;color:#b08c3c;text-transform:uppercase}
+.hdr{border-bottom:1px solid rgba(180,140,60,0.4);padding-bottom:16px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;gap:10px;margin-bottom:12px}
+#verse{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(180,140,60,0.4);color:#f0e6cc;padding:12px 16px;font-size:16px;font-family:Georgia,serif;border-radius:4px;outline:none}
+.sbtn{background:rgba(176,140,60,0.2);border:1px solid rgba(176,140,60,0.6);color:#c9a84c;padding:12px 24px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-family:Georgia,serif;border-radius:4px;cursor:pointer}
+.sbtn:hover{background:rgba(176,140,60,0.35)}
+.qvs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.qv{background:transparent;border:1px solid rgba(176,140,60,0.25);color:rgba(200,170,100,0.5);padding:4px 12px;font-size:11px;cursor:pointer;border-radius:2px;font-family:Georgia,serif}
+.qv:hover{border-color:rgba(176,140,60,0.6);color:#c9a84c}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid rgba(180,140,60,0.2);margin-bottom:20px}
+.tab{padding:8px 12px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-family:Georgia,serif;cursor:pointer;border:none;border-bottom:2px solid transparent;background:transparent;color:rgba(200,170,100,0.45)}
+.tab:hover{color:#c9a84c}
+.tab.active{border-bottom:2px solid #b08c3c;background:rgba(176,140,60,0.15);color:#c9a84c}
+#box{background:rgba(255,255,255,0.02);border:1px solid rgba(180,140,60,0.15);border-radius:4px;padding:28px 32px;min-height:200px;line-height:1.9;font-size:15px;color:#ddd0b8}
+#box p{margin:4px 0}
+#box p.hl{margin:16px 0 6px}
+#box strong{color:#c9a84c}
+.ft{position:fixed;bottom:0;left:0;right:0;border-top:1px solid rgba(180,140,60,0.15);background:rgba(13,11,7,0.98);padding:9px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.ft span{font-size:10px;color:rgba(176,140,60,0.35);letter-spacing:1.5px;text-transform:uppercase}
+.ft a{font-size:10px;color:rgba(176,140,60,0.5);letter-spacing:1px;text-decoration:none}
+.ft a:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<div style="max-width:920px;margin:0 auto;padding-bottom:60px">
+<div class="hdr">
+<div><div class="lbl">The Preachers Lamp</div><h1>Scripture Study Module</h1></div>
+<div style="font-size:20px;color:#b08c3c;opacity:0.5">* A a</div>
+</div>
+<div class="row">
+<input id="verse" type="text" placeholder="Enter scripture e.g. John 3:16">
+<button class="sbtn" id="sb">Study</button>
+</div>
+<div class="qvs">
+<button class="qv" data-v="John 3:16">John 3:16</button>
+<button class="qv" data-v="Genesis 1:1">Genesis 1:1</button>
+<button class="qv" data-v="Psalm 23">Psalm 23</button>
+<button class="qv" data-v="Isaiah 53:5">Isaiah 53:5</button>
+<button class="qv" data-v="Romans 8:28">Romans 8:28</button>
+<button class="qv" data-v="Matthew 5:1-12">Matthew 5:1-12</button>
+</div>
+<div class="tabs">
+<button class="tab active" data-t="overview">Overview</button>
+<button class="tab" data-t="greek">Greek</button>
+<button class="tab" data-t="hebrew">Hebrew</button>
+<button class="tab" data-t="connections">Connections</button>
+<button class="tab" data-t="context">History</button>
+<button class="tab" data-t="culture">Culture</button>
+<button class="tab" data-t="questions">Questions</button>
+<button class="tab" data-t="sermon">Sermon Seeds</button>
+</div>
+<div id="box">
+<div style="text-align:center;padding:40px 0;opacity:0.5">
+<p style="font-size:32px;color:#b08c3c">*</p>
+<p style="font-style:italic;color:#b08c3c;margin-top:12px">Thy word is a lamp unto my feet...</p>
+<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(176,140,60,0.5);margin-top:6px">Psalm 119:105</p>
+<p style="margin-top:20px;font-size:13px;color:rgba(200,170,100,0.4)">Enter any scripture above and click Study</p>
+</div>
+</div>
+</div>
+<div class="ft">
+<span>&copy; 2026 Demetrick Andrews &amp; Faith Outreach Arkansas &mdash; All Rights Reserved</span>
+<span id="fv"></span>
+<span><a href="https://study.faitheldo.org" target="_blank">study.faitheldo.org</a></span>
+</div>
+<script>
+var T="overview",V="",C={};
+var P={
+overview:function(v){return "You are one of the most distinguished biblical scholars and theologians in the world, with mastery of ancient languages, church history, systematic theology, and biblical hermeneutics. A seasoned preacher has come to you for a deep, scholarly analysis of this scripture: "+v+". Provide an exhaustive, richly layered study that would satisfy the most rigorous academic theologian while also feeding the soul of a preacher. Include:\n\n1. **Scripture Text** - Quote the full passage in both ESV and NASB, noting any significant translation differences.\n2. **Canonical Placement** - Where this text sits in the grand redemptive narrative of Scripture and why its placement matters.\n3. **Core Theological Message** - The irreducible theological truth of this passage, stated with precision and depth.\n4. **Key Themes** - 5-7 major themes with rich theological explanation of each.\n5. **Cross-References** - 8-10 related scriptures across both testaments, explaining the theological thread connecting each.\n6. **Doctrinal Significance** - What doctrines this passage establishes, supports, or develops.\n7. **Christological Center** - How this passage points to, reveals, or is fulfilled in Jesus Christ.\n8. **Doxological Reflection** - What this passage demands of us in worship, awe, and wonder before God.\n\nWrite with the depth of a scholar and the heart of a pastor."},
+greek:function(v){return "You are a world-renowned New Testament Greek scholar with decades of study in Koine Greek, the Septuagint, papyri, and ancient manuscripts. A preacher is seeking the deepest possible understanding of the original language of this scripture: "+v+". Provide a thorough, scholarly Greek language analysis including:\n\n1. **Language Identification** - Is this passage originally Greek or translated from Hebrew/Aramaic via LXX?\n2. **Exhaustive Word Studies** - For every theologically significant word provide the Greek word in Greek characters, transliteration, Strong's number, root etymology, full semantic range, how different NT authors use it, and what is lost in English translation.\n3. **Grammatical Deep Dive** - Verb tenses, voice, mood, cases and their theological implications.\n4. **Syntactical Structure** - How the Greek sentence structure shapes meaning.\n5. **Septuagint Connections** - How the LXX uses these words and what OT background they carry.\n6. **Textual Variants** - Any significant manuscript variants and their implications.\n7. **Translation Comparison** - How KJV, ESV, NASB, NIV, and NET handle key terms differently.\n8. **Preaching the Greek** - How this language study transforms proclamation.\n\nUse Greek characters throughout."},
+hebrew:function(v){return "You are a world-class Hebrew and Aramaic scholar with mastery of Biblical Hebrew, Aramaic, the Dead Sea Scrolls, and the Masoretic Text. A preacher is seeking the deepest possible understanding of the original language of this scripture: "+v+". Provide:\n\n1. **Language Identification** - Hebrew, Aramaic, or both?\n2. **Original Script** - Key phrases in Hebrew or Aramaic characters.\n3. **Exhaustive Word Studies** - For every significant word: Hebrew characters, transliteration with vowel pointings, Strong's number, three-letter root, full semantic range, cognate languages, theological weight.\n4. **Verbal Stem Analysis** - Qal, Niphal, Piel, Pual, Hithpael, Hiphil, Hophal and theological significance of each.\n5. **Hebrew Poetry and Rhetoric** - Parallelism, chiasm, acrostic, or other literary devices.\n6. **Dead Sea Scrolls and Masoretic Text** - Significant variants and implications.\n7. **Divine Names** - YHWH, Elohim, El Shaddai, Adonai and their full theological meaning.\n8. **Aramaic Sections** - Any Aramaic words including words Jesus spoke.\n9. **Translation Losses** - What English cannot fully capture.\n10. **Preaching from the Hebrew** - How this study ignites deeper proclamation.\n\nUse Hebrew and Aramaic characters throughout."},
+connections:function(v){return "You are a master biblical theologian and canonical scholar. A preacher desires to see this scripture: "+v+" in its fullest canonical context. Provide:\n\n1. **Immediate Literary Context** - What precedes and follows and how it shapes meaning.\n2. **Book-Level Architecture** - How this passage functions in the theological argument of its book.\n3. **Old Testament Foundations** or **New Testament Fulfillment** - 5-6 specific cross-testament texts with detailed explanation.\n4. **Typological Richness** - Every type, shadow, pattern, and prefigurement.\n5. **The Thematic River** - Trace the central theme from Genesis through Revelation.\n6. **Covenantal Framework** - How this fits the Adamic, Noahic, Abrahamic, Mosaic, Davidic, and New Covenants.\n7. **Parallel Passages** - 4-5 passages presenting the same truth differently.\n8. **Theological Tensions** - 2-3 passages that seem in tension and how biblical theology resolves them.\n9. **The Gospel Epicenter** - How this finds its ultimate meaning in the death, burial, and resurrection of Christ.\n10. **Eschatological Horizon** - How this points forward to the consummation of all things.\n\nWrite with the sweep of a biblical theologian and the passion of a preacher."},
+context:function(v){return "You are a distinguished biblical historian and archaeologist. A preacher needs to fully understand the historical world behind this scripture: "+v+". Provide:\n\n1. **Date, Authorship, and Occasion** - When written, by whom, under what circumstances.\n2. **Historical Background** - What was happening in Israel and the broader ancient world.\n3. **Political Landscape** - Empires, rulers, and power structures.\n4. **Socioreligious Climate** - Religious environment and competing theologies.\n5. **Literary Context** - How this fits the macro and micro structure of the book.\n6. **Original Audience Profile** - Who first received this and what they needed to hear.\n7. **Archaeological Evidence** - Specific discoveries that illuminate this passage.\n8. **Extrabiblical Sources** - What Josephus, Philo, the Talmud, or Dead Sea Scrolls say.\n9. **Geographic Significance** - Key locations and their theological symbolism.\n10. **Historical Theology** - How Augustine, Chrysostom, Calvin, Luther, Wesley, and Spurgeon interpreted this passage.\n\nWrite with scholarly rigor and pastoral application."},
+culture:function(v){return "You are a world-leading expert in Ancient Near Eastern culture and biblical anthropology. A preacher desires to fully enter the cultural world of this scripture: "+v+". Provide:\n\n1. **Daily Life and Material Culture** - Food, clothing, housing, agriculture, trade.\n2. **Jewish Religious Customs** - Temple worship, feasts, purity laws, prayer customs.\n3. **Social Stratification** - Priests, Pharisees, tax collectors, sinners, Gentiles, slaves, women, children.\n4. **Honor and Shame Dynamics** - How honor/shame culture shapes every interaction.\n5. **Patronage and Kinship Systems** - Family loyalty, tribal identity, patron-client relationships.\n6. **Economic Realities** - Poverty, wealth, taxation, debt, and economic injustice.\n7. **Geographic and Environmental Setting** - Climate, terrain, and physical world.\n8. **Greco-Roman Cultural Influences** - Hellenistic philosophy, Roman law, emperor worship.\n9. **Figurative Language Decoded** - Every idiom, proverb, and cultural expression explained.\n10. **Rabbinic and Second Temple Literature** - What the Mishnah, Talmud, or Targums say.\n11. **Modern Misconceptions** - The most common misreadings due to cultural distance.\n\nMake the ancient world come alive with vivid scholarly detail."},
+questions:function(v){return "You are a master theologian and homiletics professor who has trained generations of preachers. A preacher is studying this scripture: "+v+". Create a comprehensive multi-layered study guide:\n\n1. **Observation Questions** - 5 penetrating questions that force careful reading of the text.\n2. **Interpretation Questions** - 5 rigorous questions pushing into theological meaning.\n3. **Linguistic Questions** - 3 questions driving the preacher into Hebrew or Greek.\n4. **Theological Deep Dives** - 4 questions connecting to major doctrines.\n5. **Canonical Questions** - 3 questions about connections to the rest of Scripture.\n6. **Application Questions** - 5 questions bridging the ancient text to modern life.\n7. **Congregational Discussion Questions** - 5 questions for small group discussion.\n8. **Preacher Self-Examination** - 4 deeply personal soul-searching questions.\n9. **Challenging Questions** - 3 hard questions a skeptic might ask with suggested responses.\n10. **Doxological Questions** - 2 questions that lead from study into worship and wonder.\n\nWrite questions that are penetrating, theologically rich, and spiritually transforming."},
+sermon:function(v){return "You are the most gifted homiletics professor and master preacher of this generation, combining the theological depth of Calvin, the evangelistic fire of Whitefield, the expository precision of Stott, the pastoral warmth of Spurgeon, and the prophetic courage of Martin Luther King Jr. A preacher has come to you for the most profound sermon preparation guide possible for this scripture: "+v+". Provide:\n\n1. **The Theological Heart of the Text** - The one irreducible truth this sermon must proclaim.\n2. **Three Complete Sermon Outlines** - Expository, Topical, and Narrative. Each with a compelling title, main proposition, and 3-4 major points with sub-points.\n3. **Opening Hooks** - 4 different sermon openings: a startling question, a vivid scene, a cultural observation, and a personal story framework.\n4. **Profound Illustrations** - 5 deeply moving illustrations that make theological truth concrete and unforgettable.\n5. **Memorable Proclamations** - 7 quotable one-liners that capture the essence of the text.\n6. **The Christological Pivot** - The precise moment where everything turns toward Jesus and the Gospel is proclaimed with full power.\n7. **Pastoral Application** - 5 specific ways this text speaks to the real struggles and longings of a modern congregation.\n8. **The Prophetic Edge** - What this text says to the culture and church that is uncomfortable and convicting.\n9. **Closing Movements** - 3 different ways to bring the sermon to a powerful Spirit-filled conclusion.\n10. **Preaching Pitfalls** - The 4 most dangerous mistakes a preacher could make with this text.\n11. **A Preacher Prayer** - A soul-stirring prayer for the preacher to pray before entering the pulpit.\n\nWrite as one who trembles before the Word of God and burns to see it proclaimed with power."}
+};
+function show(t){
+var h="",ls=t.split("\n");
+for(var i=0;i<ls.length;i++){
+var l=ls[i];
+if(!l.trim()){h+="<br>";continue;}
+var ih=/^\d+\.\s\*\*/.test(l)||/^\*\*[^*]+\*\*/.test(l);
+l=l.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");
+h+="<p class='"+(ih?"hl":"")+"'>"+l+"</p>";
+}
+document.getElementById("box").innerHTML=h;
+}
+function go(v,t){
+document.getElementById("box").innerHTML="<p style='color:#b08c3c;font-style:italic;padding:20px'>Searching the ancient texts...</p>";
+fetch("/.netlify/functions/study",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({verse:v,tab:t,prompt:P[t](v)})
+}).then(function(r){return r.json();}).then(function(d){
+if(d.error){
+document.getElementById("box").innerHTML="<p style='color:#f85149'>Error: "+d.error+"</p>";
+return;
+}
+var tx=d.text||"";
+if(!tx){
+document.getElementById("box").innerHTML="<p style='color:#f85149'>No response received. Please try again.</p>";
+return;
+}
+C[t]=tx;show(tx);
+document.getElementById("fv").textContent="Studying: "+v;
+}).catch(function(e){
+document.getElementById("box").innerHTML="<p style='color:#f85149'>Error: "+e.message+"</p>";
+});
+}
+function study(){
+var v=document.getElementById("verse").value.trim();
+if(!v)return;
+V=v;C={};go(v,T);
+}
+function stab(t){
+T=t;
+var tabs=document.querySelectorAll(".tab");
+if(tabs.length>0){
+tabs.forEach(function(b){b.classList.remove("active");});
+var activeTab=document.querySelector("[data-t='"+t+"']");
+if(activeTab){activeTab.classList.add("active");}
+}
+if(V){C[t]?show(C[t]):go(V,t);}
+}
+document.getElementById("sb").onclick=study;
+document.getElementById("verse").onkeydown=function(e){if(e.key==="Enter")study();};
+document.querySelectorAll(".qv").forEach(function(b){b.onclick=function(){document.getElementById("verse").value=this.getAttribute("data-v");};});
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){stab(this.getAttribute("data-t"));};});
+</script>
+</body>
+</html>

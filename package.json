@@ -1,0 +1,18 @@
+{
+  "name": "preachers-study-module",
+  "version": "1.0.0",
+  "description": "Scripture Study Module for Preachers",
+  "main": "index.html",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step needed'"
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.11"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "author": "Demetrick Andrews & Faith Outreach Arkansas",
+  "license": "MIT"
+}
